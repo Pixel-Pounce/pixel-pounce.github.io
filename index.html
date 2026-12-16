@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel Pounce • Browser games</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#70ffcb;--lavender:#b9b2d6;--night:#100e21}
+body{margin:0;background:var(--night);color:#faf8ff;font:16px/1.55 "Segoe UI",sans-serif}
+header,main,footer{width:min(1120px,92%);margin:auto}
+header,nav,.brand,footer{display:flex;align-items:center;justify-content:space-between}
+header{height:78px}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid #ffca64;outline-offset:5px}
+.brand{gap:12px;font:bold 22px "Trebuchet MS",sans-serif;letter-spacing:-1px}
+.cat{display:inline-block;width:36px;height:31px;background:var(--mint);clip-path:polygon(0 0,22% 0,22% 14%,33% 14%,33% 25%,67% 25%,67% 14%,78% 14%,78% 0,100% 0,100% 85%,88% 85%,88% 100%,12% 100%,12% 85%,0 85%);position:relative}
+.cat:before{content:"";position:absolute;top:14px;left:8px;width:5px;height:8px;background:var(--night);box-shadow:15px 0 var(--night)}
+nav{gap:30px;font-weight:650}
+nav a:hover,footer a:hover{color:var(--mint)}
+.hero{position:relative;isolation:isolate;aspect-ratio:3;display:flex;justify-content:center;align-items:flex-start;flex-direction:column;padding:3% 5%;background:#231959 url(arcade.png) center/cover;border:2px solid #554280;border-radius:22px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100d33bd,transparent 65%);z-index:-1}
+h1,h2,h3,p{margin:0}
+h1{width:65%;font:bold clamp(30px,5vw,74px)/1 "Trebuchet MS",sans-serif;letter-spacing:-.06em;text-shadow:0 5px #651e94}
+h1 canvas{display:block;width:100%;image-rendering:pixelated;filter:drop-shadow(0 5px 0 #63339a)}
+.hero p{margin-top:20px;font-size:clamp(16px,1.5vw,20px);font-weight:500;text-shadow:0 2px 3px #130f30}
+section{margin:34px 0}
+h2{font:900 28px "Trebuchet MS",sans-serif;letter-spacing:-1px;margin-bottom:18px;display:flex;align-items:center;gap:14px}
+h2:before{content:"";width:18px;height:18px;background:var(--mint);clip-path:polygon(33% 0,66% 0,66% 33%,100% 33%,100% 66%,66% 66%,66% 100%,33% 100%,33% 66%,0 66%,0 33%,33% 33%)}
+article{background:linear-gradient(115deg,#2c2350,#1b182f);display:grid;grid-template-columns:38% 1fr;border:1px solid #483864;border-radius:20px;overflow:hidden}
+article img{width:100%;height:100%;object-fit:cover;display:block}
+.art{overflow:hidden}
+.art:hover img{transform:scale(1.035)}
+.copy{padding:clamp(20px,3.5vw,48px);align-self:center}
+.genre{color:#c1a4ff;font:bold 13px monospace;letter-spacing:2px}
+h3{font:bold clamp(30px,3.5vw,46px) "Trebuchet MS",sans-serif;letter-spacing:-1.7px;margin:8px 0}
+.copy p,#about p{max-width:52ch;color:#d1cce4;font-size:17px}
+.play{display:inline-flex;gap:12px;align-items:center;background:var(--mint);color:#10112b;font-weight:800;padding:12px 23px;border-radius:10px;box-shadow:0 5px #268d7c;margin:22px 0 5px}
+.play:before{content:"";width:14px;height:16px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.play:hover{background:#a5ffdd;transform:translateY(-2px)}
+#about{padding:18px 0}
+#about p{max-width:72ch}
+footer{padding:24px 0;border-top:1px solid #393353;color:var(--lavender);font-weight:600}
+@media(max-width:760px){
+ header{height:66px}.brand{font-size:18px;gap:7px}.cat{width:32px}nav{gap:13px;font-size:14px}
+ .hero{height:260px;aspect-ratio:auto;background-position:77% center;justify-content:flex-end;padding:20px}
+ .hero:before{background:linear-gradient(transparent 30%,#100c32ef)}
+ h1{width:min(90%,365px)}.hero p{font-size:14px;margin-top:12px}
+ article{grid-template-columns:1fr}.art img{aspect-ratio:1.6;object-position:center 25%}
+ section{margin:25px 0}h2{font-size:24px}.copy p{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header id="top"><a class="brand" href="#top"><span class="cat"></span>Pixel Pounce</a><nav><a href="#games">Games</a><a href="#about">About</a></nav></header>
+<main>
+<div class="hero"><h1 aria-label="Pixel Pounce">Pixel Pounce</h1><p>My little arcade of homemade browser games.</p></div>
+<section id="games">
+<h2>My games</h2>
+<article>
+<a class="art" href="plate-smasher/" aria-label="Play Plate Smasher"><img src="cover.png" alt="Blue and gold porcelain bursting into shards"></a>
+<div class="copy"><span class="genre">IDLE CLICKER</span><h3>Plate Smasher</h3>
+<p>Smash a plate, wait for it to mend, then do it again. Spend the shards on a repair crew, a countertop cat and a very suspicious insurance policy.</p>
+<a class="play" href="plate-smasher/">Play game</a></div>
+</article>
+</section>
+<section id="about"><h2>About the arcade</h2>
+<p>I’m learning to code by making games. My first one started with a question. What if a plate put itself back together every time you smashed it? Somehow that turned into a game with a glue squid and a cult of crockery.</p></section>
+</main>
+<footer>Pixel Pounce <a href="#top">Back to top ↑</a></footer>
+<script>
+const glyphs={
+ P:[30,17,17,30,16,16,16], I:[31,4,4,4,4,4,31], X:[17,17,10,4,10,17,17],
+ E:[31,16,16,30,16,16,31], L:[16,16,16,16,16,16,31], O:[14,17,17,17,17,17,14],
+ U:[17,17,17,17,17,17,14], N:[17,25,25,21,19,19,17], C:[15,16,16,16,16,16,15]
+}
+const title=document.querySelector('h1')
+const logo=document.createElement('canvas')
+logo.width=148
+logo.height=14
+const brush=logo.getContext('2d')
+let offset=0
+for(const letter of title.textContent.toUpperCase()){
+ if(letter===' '){offset+=7;continue}
+ brush.fillStyle=offset<65?'#fff7e8':'#70ffcb'
+ glyphs[letter].forEach((row,y)=>{
+  for(let x=0;x<5;x++){
+   if(row & (16>>x))brush.fillRect(offset+x*2,y*2,3,2)
+  }
+ })
+ offset+=13
+}
+title.replaceChildren(logo)
+</script>
+</body>
+</html>
+
